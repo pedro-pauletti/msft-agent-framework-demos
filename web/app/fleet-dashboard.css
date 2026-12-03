@@ -1,0 +1,88 @@
+.fleet-console { display: grid; gap: 12px; min-width: 0 }
+.fleet-controls, .fleet-provenance, .fleet-monitor-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px
+}
+.fleet-controls {
+  padding: 9px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius)
+}
+.fleet-source {
+  display: inline-flex; gap: 3px; padding: 3px; border-radius: 8px; background: var(--canvas)
+}
+.fleet-source button {
+  display: inline-flex; min-height: 34px; align-items: center; gap: 6px; padding: 4px 9px;
+  background: transparent; border: 1px solid transparent; border-radius: 6px; color: var(--ink-muted); font-weight: 650
+}
+.fleet-source button[aria-pressed=true] {
+  background: var(--panel); border-color: var(--line); color: var(--cobalt); box-shadow: 0 1px 3px #16244314
+}
+.fleet-source button:hover { color: var(--cobalt) }
+.fleet-filters, .fleet-filters label, .fleet-monitor-head label {
+  display: flex; align-items: center; gap: 7px; color: var(--ink-muted); font-size: .79rem
+}
+.fleet-filters { flex-wrap: wrap }
+.fleet-filters select, .fleet-monitor-head select { min-height: 34px; color: var(--ink) }
+.fleet-provenance {
+  justify-content: flex-start; border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; font-size: .8rem
+}
+.fleet-provenance svg { flex: 0 0 auto }
+.fleet-provenance p { flex: 1 1 200px }
+.fleet-provenance a { display: inline-flex; gap: 5px; align-items: center; min-height: 24px; font-weight: 650 }
+.fleet-provenance.is-synthetic { background: var(--amber-wash); border-color: var(--amber-line); color: var(--amber) }
+.fleet-provenance.is-azure { background: var(--blue-wash); color: var(--accent-ink) }
+.fleet-feedback { border: 1px solid var(--line); padding: 10px 12px; border-radius: 8px; background: var(--panel); color: var(--ink-muted) }
+.fleet-feedback[role=alert] { background: var(--red-wash); color: var(--red) }
+.fleet-metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 1px;
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--line-soft)
+}
+.fleet-metric { background: var(--panel); padding: 10px 12px; min-width: 0 }
+.fleet-metric dt { display: flex; gap: 5px; align-items: center; color: var(--ink-muted); font-size: .78rem; font-weight: 650 }
+.fleet-metric dt svg { flex: 0 0 auto; color: var(--icon) }
+.fleet-metric dd { color: var(--ink-strong); font-size: 1.45rem; font-weight: 650; font-variant-numeric: tabular-nums }
+.fleet-metric small { display: block; color: var(--ink-muted); font-size: .72rem; font-weight: 400 }
+.fleet-monitor-head h2 { font-size: 1.06rem }
+.fleet-monitor-head p { color: var(--ink-muted); font-size: .78rem }
+.fleet-chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+.fleet-chart {
+  display: flex; flex-direction: column; min-width: 0; min-height: 185px; padding: 10px 12px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius)
+}
+.fleet-chart-head { margin: 0 0 9px }
+.fleet-chart-head h3 { font-size: .91rem }
+.fleet-chart-head p, .fleet-chart-empty { color: var(--ink-muted); font-size: .75rem }
+.fleet-chart-empty { margin: auto; padding: 12px; text-align: center }
+.fleet-chart svg { display: block; width: 100%; max-height: 153px; min-height: 84px }
+.fleet-chart svg line { stroke: var(--line); stroke-dasharray: 3 3 }
+.fleet-chart svg text { fill: var(--ink-muted); font-size: 13px; font-variant-numeric: tabular-nums }
+.fleet-chart-target { cursor: crosshair }
+.fleet-chart-key {
+  display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin-top: auto; padding-top: 6px;
+  border-top: 1px solid var(--line-soft); font-size: .72rem
+}
+.fleet-chart-key div { display: flex; gap: 4px; align-items: baseline }
+.fleet-chart-key dt { color: var(--ink-muted) }
+.fleet-chart-key dt i { display: inline-block; margin-right: 4px; width: 7px; height: 7px; border-radius: 2px }
+.fleet-chart-key dd { color: var(--ink-strong); font-weight: 650; font-variant-numeric: tabular-nums }
+.fleet-finops { min-width: 0; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius) }
+.fleet-finops .fleet-monitor-head { margin-bottom: 8px }
+.fleet-table { overflow-x: auto }
+.fleet-table:focus-visible { outline: 2px solid var(--cobalt); outline-offset: -2px }
+.fleet-table table { width: 100%; border-collapse: collapse; text-align: left; font-size: .77rem; font-variant-numeric: tabular-nums }
+.fleet-table th, .fleet-table td { min-width: max-content; white-space: nowrap; padding: 6px 8px; border-bottom: 1px solid var(--line-soft) }
+.fleet-table thead th { background: var(--wash); color: var(--ink-muted); font-weight: 650 }
+.fleet-table tr[data-selected=true] { background: var(--blue-wash) }
+.fleet-agent { display: inline-flex; min-height: 26px; padding: 0; text-align: left; font-weight: 650 }
+.fleet-table small { display: block; color: var(--ink-muted); font-weight: 400 }
+.fleet-cost-bar { display: block; width: 62px; height: 4px; margin-top: 3px; background: var(--blue-wash); border-radius: 3px; overflow: hidden }
+.fleet-cost-bar i { display: block; height: 100%; background: var(--chart-violet) }
+.fleet-method { margin-top: 9px; font-size: .77rem; color: var(--ink-muted) }
+.fleet-method summary { padding: 4px 0; font-weight: 650; color: var(--cobalt); cursor: pointer }
+.fleet-method p + p { margin-top: 4px }
+.fleet-method ul { padding-inline-start: 18px }
+@media (max-width: 760px) {
+  .fleet-chart-grid { grid-template-columns: minmax(0, 1fr) }
+  .fleet-table small { min-width: 130px; max-width: 160px; white-space: normal }
+}
+@media (max-width: 480px) {
+  .fleet-metric:last-child { grid-column: 1 / -1 }
+}

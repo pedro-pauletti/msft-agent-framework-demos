@@ -1,0 +1,8 @@
+.venv
+.env
+.env.*
+.azure
+web
+tests
+docs
+**/__pycache__

@@ -1,0 +1,79 @@
+name: zava-maf-dojo
+requiredVersions:
+  extensions:
+    microsoft.foundry: '>=1.0.0-beta.2'
+services:
+  zava-support:
+    project: .
+    host: azure.ai.agent
+    language: python
+    kind: hosted
+    name: zava-support
+    displayName: Zava Support
+    description: Consultas somente leitura a pedidos fictícios da demo MAF.
+    protocols:
+      - protocol: responses
+        version: 2.0.0
+    codeConfiguration:
+      runtime: python_3_13
+      entryPoint: main.py
+      dependencyResolution: remote_build
+    env:
+      DEMO_AZURE_AUTH: managed-identity
+      PYTHONNOUSERSITE: "1"
+      ZAVA_HOSTED_SERVICE_NAME: zava-support
+      AZURE_AI_MODEL_DEPLOYMENT_NAME: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+    container:
+      resources:
+        cpu: '0.5'
+        memory: 1Gi
+  zava-policies:
+    project: .
+    host: azure.ai.agent
+    language: python
+    kind: hosted
+    name: zava-policies
+    displayName: Zava Policies
+    description: Busca, cita e interpreta políticas fictícias de pós-venda.
+    protocols:
+      - protocol: responses
+        version: 2.0.0
+    codeConfiguration:
+      runtime: python_3_13
+      entryPoint: main.py
+      dependencyResolution: remote_build
+    env:
+      DEMO_AZURE_AUTH: managed-identity
+      PYTHONNOUSERSITE: "1"
+      ZAVA_HOSTED_SERVICE_NAME: zava-policies
+      AZURE_AI_MODEL_DEPLOYMENT_NAME: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+    container:
+      resources:
+        cpu: '0.5'
+        memory: 1Gi
+  zava-vendor-review:
+    project: .
+    host: azure.ai.agent
+    language: python
+    kind: hosted
+    name: zava-vendor-review
+    displayName: Zava Vendor Review
+    description: Avaliação fictícia de fornecedor em paralelo por Finanças, Conformidade e Operações.
+    protocols:
+      - protocol: responses
+        version: 2.0.0
+    codeConfiguration:
+      runtime: python_3_13
+      entryPoint: main.py
+      dependencyResolution: remote_build
+    env:
+      DEMO_AZURE_AUTH: managed-identity
+      PYTHONNOUSERSITE: "1"
+      ZAVA_HOSTED_SERVICE_NAME: zava-vendor-review
+      AZURE_AI_MODEL_DEPLOYMENT_NAME: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+    container:
+      resources:
+        cpu: '0.5'
+        memory: 1Gi
+infra:
+  provider: microsoft.foundry

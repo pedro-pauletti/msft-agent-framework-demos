@@ -1,0 +1,29 @@
+[project]
+name = "zava-maf-dojo"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "agent-framework-core>=1.26,<2",
+    "agent-framework-ag-ui>=1.8,<2",
+    "agent-framework-foundry",
+    "agent-framework-orchestrations",
+    "agent-framework-declarative",
+    "agent-framework-devui",
+    "agent-framework-foundry-hosting",
+    "azure-ai-voicelive[aiohttp]",
+    "azure-identity",
+    "azure-monitor-query",
+    "python-dotenv",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+m365 = ["microsoft-agents-hosting-aiohttp", "microsoft-agents-authentication-msal"]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
